@@ -1,0 +1,1263 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Areum Fashion | Discover Your Perfect Style</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Google Fonts: Plus Jakarta Sans & Cormorant Garamond untuk sentuhan editorial Korea -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Lucide Icons -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+    
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['"Plus Jakarta Sans"', 'sans-serif'],
+                        serif: ['"Cormorant Garamond"', 'serif'],
+                    },
+                    colors: {
+                        areum: {
+                            50: '#FFF8FA',
+                            100: '#FFF0F5',
+                            200: '#FFE0EB',
+                            300: '#FFC2D6',
+                            400: '#FF94B8',
+                            500: '#F46896',
+                            600: '#D94676',
+                            800: '#6B213A',
+                            900: '#3D1523',
+                        }
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 40px -10px rgba(244, 104, 150, 0.15)',
+                        'card': '0 4px 20px -2px rgba(244, 104, 150, 0.08)',
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-white text-slate-800 antialiased selection:bg-areum-200 selection:text-areum-900">
+
+    <!-- Top Announcement Bar (Promo & Voucher) -->
+    <div class="bg-areum-100 border-b border-areum-200 text-areum-900 text-xs sm:text-sm py-2 px-4 text-center font-medium">
+        <div class="max-w-7xl mx-auto flex flex-wrap items-center justify-center gap-2">
+            <span class="inline-flex items-center gap-1 bg-white text-areum-600 px-2.5 py-0.5 rounded-full text-xs font-bold shadow-sm">
+                <i data-lucide="sparkles" class="w-3.5 h-3.5"></i> PROMO TANGGAL KEMBAR
+            </span>
+            <span>Gunakan kode <strong class="underline decoration-areum-400 cursor-pointer" onclick="copyVoucher('AREUMKEMBAR')">AREUMKEMBAR</strong> untuk Diskon Rp 25.000! Free Ongkir Jabodetabek.</span>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-0 z-40 bg-white/90 backdrop-blur-md border-b border-areum-100 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-20">
+                <!-- Brand Logo -->
+                <a href="#home" class="flex items-center gap-2.5 group">
+                    <div class="w-10 h-10 rounded-2xl bg-areum-100 border border-areum-200 flex items-center justify-center text-areum-600 group-hover:bg-areum-500 group-hover:text-white transition-colors duration-300">
+                        <span class="font-serif text-2xl font-bold italic">A</span>
+                    </div>
+                    <div>
+                        <span class="font-serif text-2xl font-bold tracking-tight text-slate-900 block leading-none">Areum<span class="text-areum-500">.</span></span>
+                        <span class="text-[10px] tracking-[0.2em] uppercase text-areum-500 font-semibold">Fashion Korea</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Menu -->
+                <nav class="hidden md:flex items-center space-x-8 text-sm font-medium text-slate-600">
+                    <a href="#home" class="hover:text-areum-500 transition-colors">Home</a>
+                    <a href="#tentang" class="hover:text-areum-500 transition-colors">Tentang Kami</a>
+                    <a href="#katalog" class="hover:text-areum-500 transition-colors">Katalog Produk</a>
+                    <a href="#promo" class="hover:text-areum-500 transition-colors">Promo & Bundling</a>
+                    <a href="#info-belanja" class="hover:text-areum-500 transition-colors">Pembayaran & Pengiriman</a>
+                    <a href="#kontak" class="hover:text-areum-500 transition-colors">Kontak</a>
+                </nav>
+
+                <!-- Action Buttons (Cart & Mobile Menu) -->
+                <div class="flex items-center gap-3">
+                    <button onclick="toggleCart()" class="relative p-2.5 rounded-2xl bg-areum-50 hover:bg-areum-100 text-areum-600 border border-areum-200 transition-all flex items-center gap-2 group" aria-label="Keranjang Belanja">
+                        <i data-lucide="shopping-bag" class="w-5 h-5 group-hover:scale-110 transition-transform"></i>
+                        <span class="hidden sm:inline text-sm font-semibold">Keranjang</span>
+                        <span id="cart-badge" class="bg-areum-500 text-white text-xs font-bold px-2 py-0.5 rounded-full min-w-[22px] text-center shadow-sm">0</span>
+                    </button>
+
+                    <!-- Mobile Menu Toggle -->
+                    <button onclick="toggleMobileMenu()" class="md:hidden p-2.5 rounded-2xl bg-white border border-areum-200 text-slate-700 hover:bg-areum-50">
+                        <i data-lucide="menu" class="w-5 h-5"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mobile Navigation Dropdown -->
+        <div id="mobile-menu" class="hidden md:hidden bg-white border-b border-areum-100 px-4 pt-2 pb-6 space-y-2 shadow-soft">
+            <a href="#home" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-areum-50 hover:text-areum-600">Home</a>
+            <a href="#tentang" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-areum-50 hover:text-areum-600">Tentang Areum Fashion</a>
+            <a href="#katalog" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-areum-50 hover:text-areum-600">Katalog Produk</a>
+            <a href="#promo" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-areum-50 hover:text-areum-600">Promo & Bundling</a>
+            <a href="#info-belanja" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-areum-50 hover:text-areum-600">Pembayaran & Pengiriman</a>
+            <a href="#kontak" onclick="toggleMobileMenu()" class="block px-4 py-2.5 rounded-xl text-sm font-medium text-slate-700 hover:bg-areum-50 hover:text-areum-600">Informasi Kontak</a>
+        </div>
+    </header>
+
+    <!-- 1. HERO SECTION (HOME) -->
+    <section id="home" class="relative overflow-hidden bg-gradient-to-b from-areum-50 via-areum-100/50 to-white pt-10 pb-20 lg:pt-16 lg:pb-28">
+        <!-- Decorative Duotone Blobs -->
+        <div class="absolute top-0 right-0 -translate-y-12 translate-x-1/4 w-96 h-96 bg-areum-200/40 rounded-full blur-3xl pointer-events-none"></div>
+        <div class="absolute bottom-0 left-0 translate-y-1/4 -translate-x-1/4 w-80 h-80 bg-areum-200/50 rounded-full blur-3xl pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                <!-- Left Content -->
+                <div class="lg:col-span-7 text-center lg:text-left space-y-6">
+                    <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white border border-areum-200 shadow-sm text-areum-600 text-xs font-semibold tracking-wide uppercase">
+                        <span class="w-2 h-2 rounded-full bg-areum-500 animate-pulse"></span>
+                        New Season Korean Collection
+                    </div>
+                    
+                    <h1 class="font-serif text-4xl sm:text-5xl lg:text-6xl font-bold text-slate-900 leading-[1.15]">
+                        Discover Your <br>
+                        <span class="text-areum-500 italic">Perfect Style</span>
+                    </h1>
+                    
+                    <p class="text-base sm:text-lg text-slate-600 max-w-2xl mx-auto lg:mx-0 leading-relaxed">
+                        Hadirkan pesona gaya Korea yang <em>effortless</em>, rapi, dan menawan dalam keseharian Anda. Tersedia koleksi lengkap untuk <strong>Women, Men, hingga Couple Edition</strong> dengan harga mulai Rp 100.000.
+                    </p>
+
+                    <div class="flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4 pt-2">
+                        <a href="#katalog" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-areum-500 hover:bg-areum-600 text-white font-semibold shadow-soft transition-all flex items-center justify-center gap-2">
+                            <span>Jelajahi Katalog</span>
+                            <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                        </a>
+                        <a href="#tentang" class="w-full sm:w-auto px-8 py-4 rounded-2xl bg-white hover:bg-areum-50 text-slate-800 border border-areum-200 font-semibold transition-all flex items-center justify-center gap-2">
+                            <span>Cerita Kami</span>
+                        </a>
+                    </div>
+
+                    <!-- Trust Badges -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 border-t border-areum-200/60 max-w-lg mx-auto lg:mx-0">
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-areum-600">100%</p>
+                            <p class="text-xs text-slate-500">Material Nyaman & Lembut</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-areum-600">100K-350K</p>
+                            <p class="text-xs text-slate-500">Harga Terjangkau</p>
+                        </div>
+                        <div>
+                            <p class="font-serif text-2xl font-bold text-areum-600">Same Day</p>
+                            <p class="text-xs text-slate-500">Kirim dari Tangerang</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Right Visual Showcase -->
+                <div class="lg:col-span-5">
+                    <div class="relative mx-auto max-w-md">
+                        <div class="aspect-[4/5] rounded-[2.5rem] overflow-hidden border-8 border-white shadow-soft bg-areum-100 relative">
+                            <img id="hero-showcase-img" src="Pink Sunset Mountain Hike.png" 
+                                 onerror="this.src='https://placehold.co/600x750/FFE0EB/D94676?text=Areum+Fashion+Korea'"
+                                 alt="Areum Fashion Korean Style" 
+                                 class="w-full h-full object-cover">
+                            <div class="absolute inset-0 bg-gradient-to-t from-areum-900/40 via-transparent to-transparent"></div>
+                            <div class="absolute bottom-5 left-5 right-5 bg-white/95 backdrop-blur-md p-4 rounded-2xl border border-areum-100 shadow-lg">
+                                <div class="flex items-center justify-between">
+                                    <div>
+                                        <span class="text-[11px] font-bold uppercase tracking-wider text-areum-500">Best Seller Couple</span>
+                                        <h3 class="font-semibold text-slate-900 text-sm">Seoul Mocha Collar Couple Jacket</h3>
+                                    </div>
+                                    <span class="font-bold text-areum-600 text-sm">Rp 335.000</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 2. PROFIL BISNIS (TENTANG AREUM FASHION) -->
+    <section id="tentang" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <!-- Header Profil -->
+            <div class="max-w-3xl mx-auto text-center space-y-4 mb-16">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-areum-500">Profil Bisnis</span>
+                <h2 class="font-serif text-3xl sm:text-4xl lg:text-5xl font-bold text-slate-900">Tentang Areum Fashion</h2>
+                <p class="font-serif italic text-xl sm:text-2xl text-areum-500">"Discover Your Perfect Style"</p>
+            </div>
+
+            <!-- Story Grid -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center mb-16">
+                <div class="lg:col-span-5">
+                    <div class="bg-areum-50 p-6 sm:p-8 rounded-[2rem] border border-areum-100 relative">
+                        <div class="aspect-[4/3] rounded-2xl overflow-hidden mb-6 bg-areum-100">
+                            <img src="Pastel Pink Café Fashionista.png"
+                                 onerror="this.src='https://placehold.co/600x450/FFF0F5/D94676?text=Areum+Journey'"
+                                 alt="Perjalanan Areum Fashion"
+                                 class="w-full h-full object-cover">
+                        </div>
+                        <blockquote class="text-sm text-slate-700 italic leading-relaxed border-l-4 border-areum-400 pl-4">
+                            "Areum Fashion bukan sekadar merek pakaian. Ini adalah ruang bagi Anda dan orang terkasih untuk mengekspresikan cerita, kehangatan, dan kepercayaan diri dalam balutan gaya yang menawan—dirancang dengan sepenuh hati, dikenakan dengan penuh pesona."
+                        </blockquote>
+                    </div>
+                </div>
+
+                <div class="lg:col-span-7 space-y-5 text-slate-600 leading-relaxed text-sm sm:text-base">
+                    <p>
+                        Di <strong class="text-slate-900">Areum Fashion</strong>, kami percaya bahwa pakaian terbaik bukan sekadar tentang mengikuti tren yang datang dan pergi, melainkan tentang rasa percaya diri, kenyamanan, dan ekspresi diri dalam setiap momen berharga. Areum Fashion lahir dari sebuah keyakinan sederhana: gaya busana modern yang estetis dan berkelas harus bisa dinikmati oleh siapa saja dalam keseharian mereka.
+                    </p>
+                    
+                    <div class="pt-2">
+                        <h3 class="font-serif text-2xl font-bold text-slate-900 mb-3">
+                            Perjalanan Kami: Menghadirkan Pesona Gaya Korea dalam Keseharian
+                        </h3>
+                        <p class="mb-4">
+                            Setiap potong pakaian wanita, pria, hingga koleksi <em>couple edition</em> yang kami hadirkan terinspirasi dari estetika tren fesyen Korea yang dikenal <em>effortless</em>, rapi, dan menawan. Kami merancang dan memilih setiap material dengan teliti, memastikan setiap detail jahitan dan potongan memberikan siluet terbaik serta kenyamanan maksimal saat dikenakan.
+                        </p>
+                        <p>
+                            Kami memahami bahwa setiap individu dan pasangan memiliki karakter unik. Karena itu, kami memadukan desain kontemporer yang lembut dan trendi dengan fungsionalitas tinggi agar mudah dipadupadankan. Hasilnya adalah lini pakaian yang tidak hanya memancarkan pesona modern dan romantis, tetapi juga praktis serta nyaman untuk menemani berbagai aktivitas harian maupun momen spesial Anda bersama pasangan.
+                        </p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Nilai Utama Kami (3 Cards Duotone) -->
+            <div class="bg-areum-50/70 rounded-[2.5rem] p-6 sm:p-10 lg:p-12 border border-areum-100">
+                <div class="text-center mb-10">
+                    <h3 class="font-serif text-2xl sm:text-3xl font-bold text-slate-900">Nilai Utama Kami</h3>
+                    <p class="text-sm text-slate-500 mt-1">Fondasi setiap koleksi yang kami hadirkan untuk Anda</p>
+                </div>
+
+                <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                    <!-- Nilai 1 -->
+                    <div class="bg-white p-7 rounded-3xl border border-areum-100 shadow-card hover:-translate-y-1 transition-transform duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-areum-100 text-areum-600 flex items-center justify-center mb-5">
+                            <i data-lucide="sparkles" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-900 mb-2">Estetis & Trendi <span class="block text-xs font-normal text-areum-500">(Trendy & Aesthetic)</span></h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Kami selalu terinspirasi oleh perkembangan mode terkini di Korea. Setiap koleksi dirancang dengan detail yang manis, <em>clean</em>, dan modern untuk menunjang penampilan Anda maupun pasangan agar selalu terlihat <em>stylish</em> tanpa harus berusaha berlebihan.
+                        </p>
+                    </div>
+
+                    <!-- Nilai 2 -->
+                    <div class="bg-white p-7 rounded-3xl border border-areum-100 shadow-card hover:-translate-y-1 transition-transform duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-areum-100 text-areum-600 flex items-center justify-center mb-5">
+                            <i data-lucide="feather" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-900 mb-2">Nyaman & Berkualitas <span class="block text-xs font-normal text-areum-500">(Comfort & Quality)</span></h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Bagi kami, penampilan yang menawan harus selalu berjalan beriringan dengan kenyamanan. Kami memilih material kain terbaik yang lembut di kulit, dengan potongan (<em>cutting</em>) yang pas untuk iklim tropis maupun aktivitas harian Anda dan pasangan.
+                        </p>
+                    </div>
+
+                    <!-- Nilai 3 -->
+                    <div class="bg-white p-7 rounded-3xl border border-areum-100 shadow-card hover:-translate-y-1 transition-transform duration-300">
+                        <div class="w-12 h-12 rounded-2xl bg-areum-100 text-areum-600 flex items-center justify-center mb-5">
+                            <i data-lucide="heart" class="w-6 h-6"></i>
+                        </div>
+                        <h4 class="font-bold text-lg text-slate-900 mb-2">Harmonis & Serasi <span class="block text-xs font-normal text-areum-500">(Harmonious)</span></h4>
+                        <p class="text-sm text-slate-600 leading-relaxed">
+                            Melalui koleksi wanita, pria, dan <em>couple edition</em>, kami ingin merayakan setiap kebersamaan. Desain kami dibuat untuk saling melengkapi—menciptakan keserasian gaya yang romantis, dewasa, dan tetap menonjolkan karakter unik masing-masing pemakainya.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3, 4, 5. KATALOG PRODUK (WOMEN, MEN, COUPLE EDITION) -->
+    <section id="katalog" class="py-20 bg-areum-50/60 border-y border-areum-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-areum-500">Koleksi Pilihan</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Katalog Areum Fashion</h2>
+                <p class="text-sm sm:text-base text-slate-600">
+                    Atasan, bawahan, baju couple modern, hingga sepatu wanita & pria dengan harga terjangkau mulai <strong>Rp 100.000 s/d Rp 350.000</strong>.
+                </p>
+            </div>
+
+            <!-- Filter Kategori & Pencarian -->
+            <div class="flex flex-col md:flex-row items-center justify-between gap-4 mb-10">
+                <!-- Category Tabs -->
+                <div class="flex flex-wrap items-center justify-center gap-2 bg-white p-1.5 rounded-2xl border border-areum-200 shadow-sm">
+                    <button onclick="filterProducts('ALL')" data-cat="ALL" class="cat-btn active px-5 py-2.5 rounded-xl text-xs sm:text-sm font-bold transition-all bg-areum-500 text-white shadow-sm">
+                        Semua Produk (10)
+                    </button>
+                    <button onclick="filterProducts('WOMEN')" data-cat="WOMEN" class="cat-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-areum-50 transition-all">
+                        WOMEN
+                    </button>
+                    <button onclick="filterProducts('MEN')" data-cat="MEN" class="cat-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-areum-50 transition-all">
+                        MEN
+                    </button>
+                    <button onclick="filterProducts('COUPLE EDITION')" data-cat="COUPLE EDITION" class="cat-btn px-5 py-2.5 rounded-xl text-xs sm:text-sm font-semibold text-slate-600 hover:bg-areum-50 transition-all">
+                        COUPLE EDITION
+                    </button>
+                </div>
+
+                <!-- Sub-Filter Tipe Item -->
+                <div class="flex items-center gap-2 w-full md:w-auto">
+                    <select id="type-filter" onchange="applyFilters()" class="w-full md:w-52 px-4 py-3 rounded-2xl bg-white border border-areum-200 text-sm text-slate-700 font-medium focus:outline-none focus:ring-2 focus:ring-areum-400">
+                        <option value="ALL">Semua Jenis (Baju & Sepatu)</option>
+                        <option value="Atasan">Atasan (Top/Outer)</option>
+                        <option value="Bawahan">Bawahan (Pants/Skirt)</option>
+                        <option value="Couple">Set Baju Couple</option>
+                        <option value="Sepatu">Sepatu Wanita & Pria</option>
+                    </select>
+                </div>
+            </div>
+
+            <!-- Grid Produk -->
+            <div id="product-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6">
+                <!-- Produk di-render otomatis melalui JavaScript -->
+            </div>
+        </div>
+    </section>
+
+    <!-- 9. UNSUR PROMO, BUNDLING PRODUK & DISKON -->
+    <section id="promo" class="py-20 bg-white">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-12 space-y-3">
+                <span class="text-xs font-bold uppercase tracking-[0.2em] text-areum-500">Penawaran Spesial</span>
+                <h2 class="font-serif text-3xl sm:text-4xl font-bold text-slate-900">Promo, Bundling & Voucher Member</h2>
+                <p class="text-sm text-slate-600">Belanja lebih hemat bersama pasangan atau sahabat dengan penawaran eksklusif Areum Fashion.</p>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+                <!-- Card 1: Voucher Member -->
+                <div class="bg-gradient-to-br from-areum-100 to-areum-50 rounded-3xl p-7 border border-areum-200 relative overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white text-areum-600 text-xs font-bold mb-4 shadow-sm">VOUCHER MEMBER</span>
+                        <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">Diskon 15% Member Baru</h3>
+                        <p class="text-sm text-slate-600 mb-6">Nikmati potongan harga khusus untuk pembelian pertama Anda di semua kategori Women, Men, maupun Couple.</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border border-dashed border-areum-400 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase block">Kode Voucher</span>
+                            <span class="font-mono font-bold text-areum-600 text-sm">AREUMMEMBER15</span>
+                        </div>
+                        <button onclick="copyVoucher('AREUMMEMBER15')" class="px-3.5 py-2 rounded-xl bg-areum-500 hover:bg-areum-600 text-white text-xs font-semibold transition-colors">
+                            Salin Kode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 2: Promo Tanggal Kembar -->
+                <div class="bg-areum-500 text-white rounded-3xl p-7 shadow-soft relative overflow-hidden flex flex-col justify-between">
+                    <div class="absolute -right-8 -top-8 w-32 h-32 bg-white/10 rounded-full"></div>
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white/20 text-white text-xs font-bold mb-4">PROMO TANGGAL KEMBAR</span>
+                        <h3 class="font-serif text-2xl font-bold mb-2">Potongan Langsung Rp 25.000</h3>
+                        <p class="text-sm text-areum-100 mb-6">Berlaku untuk minimal pembelian Rp 250.000 pada setiap momen tanggal kembar (11.11, 12.12, dst). Kuota terbatas!</p>
+                    </div>
+                    <div class="bg-white/15 backdrop-blur-sm p-3.5 rounded-2xl border border-white/30 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-areum-100 uppercase block">Kode Promo</span>
+                            <span class="font-mono font-bold text-white text-sm">AREUMKEMBAR</span>
+                        </div>
+                        <button onclick="copyVoucher('AREUMKEMBAR')" class="px-3.5 py-2 rounded-xl bg-white text-areum-600 hover:bg-areum-50 text-xs font-bold transition-colors">
+                            Salin Kode
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Card 3: Pembelian Bundling -->
+                <div class="bg-gradient-to-br from-areum-100 to-areum-50 rounded-3xl p-7 border border-areum-200 relative overflow-hidden flex flex-col justify-between">
+                    <div>
+                        <span class="inline-block px-3 py-1 rounded-full bg-white text-areum-600 text-xs font-bold mb-4 shadow-sm">PAKET BUNDLING HEMAT</span>
+                        <h3 class="font-serif text-2xl font-bold text-slate-900 mb-2">OOTD Full Look & Couple Bundle</h3>
+                        <p class="text-sm text-slate-600 mb-6">Beli minimal <strong>2 produk apa saja</strong> (Atasan + Bawahan atau Baju + Sepatu), otomatis hemat hingga Rp 30.000 saat checkout!</p>
+                    </div>
+                    <div class="bg-white p-3.5 rounded-2xl border border-dashed border-areum-400 flex items-center justify-between">
+                        <div>
+                            <span class="text-[10px] text-slate-400 uppercase block">Kode Bundling</span>
+                            <span class="font-mono font-bold text-areum-600 text-sm">BUNDLINGAREUM</span>
+                        </div>
+                        <button onclick="copyVoucher('BUNDLINGAREUM')" class="px-3.5 py-2 rounded-xl bg-areum-500 hover:bg-areum-600 text-white text-xs font-semibold transition-colors">
+                            Salin Kode
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 10. INFORMASI PEMBAYARAN & PENGIRIMAN -->
+    <section id="info-belanja" class="py-16 bg-areum-50/70 border-t border-areum-100">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-8">
+                
+                <!-- Metode Pembayaran -->
+                <div class="bg-white p-7 sm:p-8 rounded-3xl border border-areum-100 shadow-card">
+                    <div class="flex items-center gap-3 mb-6">
+                        <div class="w-11 h-11 rounded-2xl bg-areum-100 text-areum-600 flex items-center justify-center">
+                            <i data-lucide="credit-card" class="w-5 h-5"></i>
+                        </div>
+                        <div>
+                            <h3 class="font-serif text-2xl font-bold text-slate-900">Informasi Pembayaran</h3>
+                            <p class="text-xs text-slate-500">Transfer Bank Resmi & Pembayaran Digital</p>
+                        </div>
+                    </div>
+
+                    <div class="space-y-3">
+                        <!-- BCA -->
+                        <div class="p-4 rounded-2xl bg-areum-50/70 border border-areum-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-areum-600 uppercase">Bank BCA</span>
+                                <p class="font-mono font-bold text-slate-900 text-base">711-191-5311</p>
+                                <p class="text-xs text-slate-600">a.n. <strong>Kusniah</strong></p>
+                            </div>
+                            <button onclick="copyText('7111915311', 'Nomor rekening BCA')" class="px-3 py-1.5 rounded-xl bg-white border border-areum-200 text-xs font-semibold text-areum-600 hover:bg-areum-100 transition-colors">
+                                Salin No. Rek
+                            </button>
+                        </div>
+
+                        <!-- Bank Jago -->
+                        <div class="p-4 rounded-2xl bg-areum-50/70 border border-areum-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-areum-600 uppercase">Bank Jago</span>
+                                <p class="font-mono font-bold text-slate-900 text-base">1040-4829-5581</p>
+                                <p class="text-xs text-slate-600">a.n. <strong>Aldo Arya</strong></p>
+                            </div>
+                            <button onclick="copyText('104048295581', 'Nomor rekening Bank Jago')" class="px-3 py-1.5 rounded-xl bg-white border border-areum-200 text-xs font-semibold text-areum-600 hover:bg-areum-100 transition-colors">
+                                Salin No. Rek
+                            </button>
+                        </div>
+
+                        <!-- QRIS & E-Wallet -->
+                        <div class="p-4 rounded-2xl bg-areum-50/70 border border-areum-100 flex items-center justify-between">
+                            <div>
+                                <span class="text-xs font-bold text-areum-600 uppercase">QRIS & E-Wallet</span>
+                                <p class="text-sm font-semibold text-slate-800">QRIS All Payment, GoPay, OVO, DANA, ShopeePay</p>
+                                <p class="text-xs text-slate-500">Kode QRIS dikirim otomatis setelah konfirmasi pesanan di WhatsApp</p>
+                            </div>
+                            <div class="w-10 h-10 rounded-xl bg-white border border-areum-200 flex items-center justify-center text-areum-600 shrink-0">
+                                <i data-lucide="qr-code" class="w-5 h-5"></i>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Ekspedisi Pengiriman -->
+                <div class="bg-white p-7 sm:p-8 rounded-3xl border border-areum-100 shadow-card flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center gap-3 mb-6">
+                            <div class="w-11 h-11 rounded-2xl bg-areum-100 text-areum-600 flex items-center justify-center">
+                                <i data-lucide="truck" class="w-5 h-5"></i>
+                            </div>
+                            <div>
+                                <h3 class="font-serif text-2xl font-bold text-slate-900">Informasi Pengiriman</h3>
+                                <p class="text-xs text-slate-500">Pengiriman dari Citra Raya, Tangerang ke Seluruh Indonesia</p>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-6">
+                            <div class="p-4 rounded-2xl bg-areum-50/70 border border-areum-100 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-areum-500"></span>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">JNE (REG / YES)</p>
+                                    <p class="text-xs text-slate-500">Reguler & Yakin Esok Sampai</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-areum-50/70 border border-areum-100 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-areum-500"></span>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">J&T Express</p>
+                                    <p class="text-xs text-slate-500">Pengiriman cepat setiap hari</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-areum-50/70 border border-areum-100 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-areum-500"></span>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">SiCepat</p>
+                                    <p class="text-xs text-slate-500">BEST & Reguler aman</p>
+                                </div>
+                            </div>
+                            <div class="p-4 rounded-2xl bg-areum-50/70 border border-areum-100 flex items-center gap-3">
+                                <span class="w-2.5 h-2.5 rounded-full bg-areum-500"></span>
+                                <div>
+                                    <p class="font-bold text-sm text-slate-900">GoSend & GrabExpress</p>
+                                    <p class="text-xs text-slate-500">Instant / Same Day area Tangerang & Jabodetabek</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="p-4 rounded-2xl bg-areum-100/70 border border-areum-200 text-xs text-areum-900 flex items-start gap-3">
+                        <i data-lucide="shield-check" class="w-5 h-5 text-areum-600 shrink-0 mt-0.5"></i>
+                        <p>Semua paket dikemas menggunakan <em>mailer box / frosted zip-lock aesthetic</em> Areum Fashion agar pakaian tetap rapi dan bebas kusut hingga ke tangan Anda.</p>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- 7. INFORMASI KONTAK & FOOTER -->
+    <footer id="kontak" class="bg-white border-t border-areum-200 pt-16 pb-10">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-10 pb-12 border-b border-areum-100">
+                <!-- Brand -->
+                <div class="space-y-4">
+                    <div class="flex items-center gap-2.5">
+                        <div class="w-9 h-9 rounded-xl bg-areum-500 text-white flex items-center justify-center font-serif text-xl font-bold italic">A</div>
+                        <span class="font-serif text-2xl font-bold text-slate-900">Areum Fashion</span>
+                    </div>
+                    <p class="text-sm text-slate-600 leading-relaxed">
+                        Menghadirkan pesona gaya Korea yang estetis, nyaman, dan harmonis untuk wanita, pria, dan pasangan.
+                    </p>
+                </div>
+
+                <!-- Navigasi Cepat -->
+                <div>
+                    <h4 class="font-bold text-slate-900 mb-4 text-sm uppercase tracking-wider">Navigasi</h4>
+                    <ul class="space-y-2.5 text-sm text-slate-600">
+                        <li><a href="#home" class="hover:text-areum-500 transition-colors">Home</a></li>
+                        <li><a href="#tentang" class="hover:text-areum-500 transition-colors">Profil Bisnis</a></li>
+                        <li><a href="#katalog" class="hover:text-areum-500 transition-colors">Katalog Produk</a></li>
+                        <li><a href="#promo" class="hover:text-areum-500 transition-colors">Promo & Bundling</a></li>
+                        <li><a href="#info-belanja" class="hover:text-areum-500 transition-colors">Pembayaran & Pengiriman</a></li>
+                    </ul>
+                </div>
+
+                <!-- Informasi Kontak -->
+                <div class="lg:col-span-2">
+                    <h4 class="font-bold text-slate-900 mb-4 text-sm uppercase tracking-wider">Informasi Kontak & Sosial Media</h4>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-sm">
+                        <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-areum-50/70 border border-areum-100">
+                            <i data-lucide="map-pin" class="w-5 h-5 text-areum-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Alamat Toko</span>
+                                <span class="font-semibold text-slate-800">Citra Raya, Tangerang</span>
+                            </div>
+                        </div>
+
+                        <a href="https://wa.me/6283893034566" target="_blank" class="flex items-start gap-3 p-3.5 rounded-2xl bg-areum-50/70 border border-areum-100 hover:bg-areum-100 transition-colors">
+                            <i data-lucide="phone" class="w-5 h-5 text-areum-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="text-xs text-slate-400 block">WhatsApp Official</span>
+                                <span class="font-semibold text-slate-800">0838-9303-4566</span>
+                            </div>
+                        </a>
+
+                        <div class="flex items-start gap-3 p-3.5 rounded-2xl bg-areum-50/70 border border-areum-100">
+                            <i data-lucide="instagram" class="w-5 h-5 text-areum-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Instagram & TikTok</span>
+                                <span class="font-semibold text-slate-800">@Areum.Fashion</span>
+                            </div>
+                        </div>
+
+                        <a href="mailto:Areum.Fashion@gmail.com" class="flex items-start gap-3 p-3.5 rounded-2xl bg-areum-50/70 border border-areum-100 hover:bg-areum-100 transition-colors">
+                            <i data-lucide="mail" class="w-5 h-5 text-areum-500 shrink-0 mt-0.5"></i>
+                            <div>
+                                <span class="text-xs text-slate-400 block">Email</span>
+                                <span class="font-semibold text-slate-800">Areum.Fashion@gmail.com</span>
+                            </div>
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <div class="pt-8 flex flex-col sm:flex-row items-center justify-between text-xs text-slate-500 gap-4">
+                <p>&copy; 2026 Areum Fashion. All Rights Reserved. Citra Raya, Tangerang.</p>
+                <p>Designed with <span class="text-areum-500">♥</span> in Korean Minimalist Duotone Style.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- MODAL DETAIL PRODUK (Deskripsi Bahan, Ukuran, Info Lengkap) -->
+    <div id="product-modal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-slate-900/50 backdrop-blur-sm">
+        <div class="bg-white rounded-[2rem] max-w-2xl w-full overflow-hidden shadow-2xl border border-areum-100 animate-fadeIn">
+            <div class="grid grid-cols-1 md:grid-cols-2">
+                <div class="bg-areum-100 aspect-square md:aspect-auto relative">
+                    <img id="modal-img" src="" alt="Product Detail" class="w-full h-full object-cover">
+                    <span id="modal-cat" class="absolute top-4 left-4 px-3 py-1 rounded-full bg-white/90 text-areum-600 text-xs font-bold shadow-sm">WOMEN</span>
+                </div>
+                <div class="p-6 sm:p-7 flex flex-col justify-between space-y-5">
+                    <div>
+                        <div class="flex items-start justify-between gap-2">
+                            <h3 id="modal-title" class="font-serif text-2xl font-bold text-slate-900">Nama Produk</h3>
+                            <button onclick="closeProductModal()" class="p-1.5 rounded-xl bg-areum-50 text-slate-500 hover:text-areum-600">
+                                <i data-lucide="x" class="w-5 h-5"></i>
+                            </button>
+                        </div>
+                        <p id="modal-price" class="text-xl font-bold text-areum-600 mt-1">Rp 150.000</p>
+
+                        <div class="mt-4 space-y-3 text-xs sm:text-sm text-slate-600 border-t border-areum-100 pt-4">
+                            <p id="modal-desc" class="leading-relaxed">Deskripsi lengkap produk.</p>
+                            <div class="bg-areum-50/80 p-3.5 rounded-2xl space-y-2 border border-areum-100">
+                                <p><strong class="text-slate-800">Bahan:</strong> <span id="modal-material">-</span></p>
+                                <p><strong class="text-slate-800">Pilihan Ukuran:</strong> <span id="modal-sizes">-</span></p>
+                                <p><strong class="text-slate-800">Detail & Perawatan:</strong> <span id="modal-care">-</span></p>
+                            </div>
+                        </div>
+
+                        <!-- Pilih Ukuran Sebelum Masuk Keranjang -->
+                        <div class="mt-4">
+                            <label class="block text-xs font-bold text-slate-700 mb-2">Pilih Ukuran:</label>
+                            <div id="modal-size-selector" class="flex flex-wrap gap-2">
+                                <!-- Size pills injected via JS -->
+                            </div>
+                        </div>
+                    </div>
+
+                    <button id="modal-add-btn" class="w-full py-3.5 rounded-2xl bg-areum-500 hover:bg-areum-600 text-white font-semibold text-sm shadow-soft transition-all flex items-center justify-center gap-2">
+                        <i data-lucide="shopping-bag" class="w-4 h-4"></i>
+                        <span>Tambah ke Keranjang</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 6 & 8. DRAWER KERANJANG BELANJA & CHECKOUT WHATSAPP -->
+    <div id="cart-drawer" class="fixed inset-0 z-50 hidden">
+        <!-- Backdrop -->
+        <div onclick="toggleCart()" class="absolute inset-0 bg-slate-900/40 backdrop-blur-xs transition-opacity"></div>
+        
+        <!-- Drawer Panel -->
+        <div class="absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col border-l border-areum-100">
+            <!-- Header Keranjang -->
+            <div class="p-5 sm:p-6 bg-areum-50 border-b border-areum-200 flex items-center justify-between">
+                <div class="flex items-center gap-2.5">
+                    <div class="w-9 h-9 rounded-xl bg-areum-500 text-white flex items-center justify-center">
+                        <i data-lucide="shopping-bag" class="w-5 h-5"></i>
+                    </div>
+                    <div>
+                        <h3 class="font-serif text-xl font-bold text-slate-900">Keranjang Belanja</h3>
+                        <p class="text-xs text-slate-500">Klik angka jumlah untuk ubah quantity langsung</p>
+                    </div>
+                </div>
+                <button onclick="toggleCart()" class="p-2 rounded-xl bg-white text-slate-500 hover:text-areum-600 border border-areum-200">
+                    <i data-lucide="x" class="w-5 h-5"></i>
+                </button>
+            </div>
+
+            <!-- Daftar Item Keranjang -->
+            <div id="cart-items-container" class="flex-1 overflow-y-auto p-5 space-y-4">
+                <!-- Diisi otomatis via JS -->
+            </div>
+
+            <!-- Form Checkout & Ringkasan -->
+            <div class="p-5 bg-areum-50/90 border-t border-areum-200 space-y-4">
+                <!-- Input Voucher -->
+                <div class="flex gap-2">
+                    <input type="text" id="voucher-input" placeholder="Kode voucher (cth: AREUMKEMBAR)" class="flex-1 px-3.5 py-2 rounded-xl bg-white border border-areum-200 text-xs focus:outline-none focus:ring-2 focus:ring-areum-400 uppercase">
+                    <button onclick="applyVoucher()" class="px-4 py-2 rounded-xl bg-areum-200 hover:bg-areum-300 text-areum-900 text-xs font-bold transition-colors">
+                        Pakai
+                    </button>
+                </div>
+                <p id="voucher-msg" class="text-[11px] font-medium hidden"></p>
+
+                <!-- Pilihan Pembayaran & Ekspedisi untuk WA -->
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Metode Bayar</label>
+                        <select id="checkout-payment" class="w-full px-3 py-2 rounded-xl bg-white border border-areum-200 text-xs font-medium text-slate-800">
+                            <option value="BCA (711-191-5311 a.n Kusniah)">BCA - Kusniah</option>
+                            <option value="Bank Jago (1040-4829-5581 a.n Aldo Arya)">Bank Jago - Aldo Arya</option>
+                            <option value="QRIS / E-Wallet">QRIS / E-Wallet</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-[11px] font-semibold text-slate-600 mb-1">Ekspedisi</label>
+                        <select id="checkout-shipping" class="w-full px-3 py-2 rounded-xl bg-white border border-areum-200 text-xs font-medium text-slate-800">
+                            <option value="JNE (REG/YES)">JNE (REG/YES)</option>
+                            <option value="J&T Express">J&T Express</option>
+                            <option value="SiCepat">SiCepat</option>
+                            <option value="GoSend / GrabExpress">GoSend / GrabExpress</option>
+                        </select>
+                    </div>
+                </div>
+
+                <!-- Subtotal & Diskon -->
+                <div class="space-y-1.5 text-xs border-t border-areum-200 pt-3">
+                    <div class="flex justify-between text-slate-600">
+                        <span>Subtotal Produk</span>
+                        <span id="cart-subtotal" class="font-semibold">Rp 0</span>
+                    </div>
+                    <div id="discount-row" class="hidden justify-between text-areum-600 font-semibold">
+                        <span>Diskon / Promo</span>
+                        <span id="cart-discount">- Rp 0</span>
+                    </div>
+                    <div class="flex justify-between text-base font-bold text-slate-900 pt-1">
+                        <span>Total Estimasi</span>
+                        <span id="cart-total" class="text-areum-600">Rp 0</span>
+                    </div>
+                </div>
+
+                <!-- Tombol Checkout WhatsApp -->
+                <button onclick="checkoutWhatsApp()" class="w-full py-3.5 rounded-2xl bg-areum-500 hover:bg-areum-600 text-white font-bold text-sm shadow-soft transition-all flex items-center justify-center gap-2">
+                    <i data-lucide="message-circle" class="w-5 h-5"></i>
+                    <span>Checkout via WhatsApp</span>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Toast Notification (Pengganti alert()) -->
+    <div id="toast" class="fixed bottom-5 left-1/2 -translate-x-1/2 z-50 hidden items-center gap-2.5 px-5 py-3 rounded-2xl bg-slate-900 text-white text-xs sm:text-sm font-medium shadow-xl border border-areum-400/30">
+        <span class="w-2 h-2 rounded-full bg-areum-400"></span>
+        <span id="toast-message">Notifikasi</span>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // 1. DATA KATALOG PRODUK (10 Produk menggunakan foto lampiran Anda: Women, Men, Couple Edition)
+        const products = [
+            // WOMEN
+            {
+                id: 1,
+                name: "Areum Blush Floral Lace Top",
+                category: "WOMEN",
+                type: "Atasan",
+                price: 165000,
+                image: "WhatsApp Image 2026-11-27 at 18.59.31.jpeg",
+                material: "Premium Korean Soft Floral Lace + Inner Furing Lembut (Tidak gatal & adem)",
+                sizes: ["S", "M", "L", "XL"],
+                care: "Cuci tangan dengan air dingin, hindari pemutih, setrika uap suhu rendah.",
+                desc: "Atasan lengan panjang bermotif renda bunga warna pink muda lembut dengan aksen pita manis di bagian dada dan ujung lengan bell-sleeve yang anggun."
+            },
+            {
+                id: 2,
+                name: "Eunha Off-Shoulder Brooch Peplum Top",
+                category: "WOMEN",
+                type: "Atasan",
+                price: 195000,
+                image: "WhatsApp Image 2026-11-27 at 19.36.00.jpeg",
+                material: "Textured Jacquard Brocade & Chiffon Drape + Gold Brooch Detail",
+                sizes: ["S", "M", "L"],
+                care: "Cuci lembut secara manual, simpan dengan hanger agar lipatan drape terjaga.",
+                desc: "Blus sabrina asimetris warna hitam elegan dengan detail bros emas di bahu dan potongan peplum yang membentuk siluet pinggang ramping."
+            },
+            {
+                id: 3,
+                name: "Jisoo Ribbon Strap Corset Top",
+                category: "WOMEN",
+                type: "Atasan",
+                price: 175000,
+                image: "WhatsApp Image 2026-11-27 at 19.26.55.jpeg",
+                material: "Semi-Wool Structured Crepe + 3D Floral Ribbon Straps",
+                sizes: ["S", "M", "L"],
+                care: "Cuci tangan lembut, setrika suhu sedang dari bagian dalam.",
+                desc: "Atasan sleeveless berpotongan fitted dengan tali bahu berhiaskan pita bunga 3D yang chic. Sangat serasi dipadukan dengan celana high-waist putih."
+            },
+            {
+                id: 4,
+                name: "Sora Ivory Highwaist Tailored Trousers",
+                category: "WOMEN",
+                type: "Bawahan",
+                price: 185000,
+                image: "WhatsApp Image 2026-11-27 at 19.00.25.jpeg",
+                material: "Premium Korean Tailored Crepe (Tebal, tidak menerawang & jatuh rapi)",
+                sizes: ["S", "M", "L", "XL"],
+                care: "Dapat dicuci mesin mode lembut, anti-kusut.",
+                desc: "Celana panjang high-waist potongan wide-leg warna ivory bersih dengan lipatan depan (pleats) yang memberikan ilusi kaki lebih jenjang."
+            },
+            {
+                id: 5,
+                name: "Yuna Ivory Lace Mesh Mary Jane",
+                category: "WOMEN",
+                type: "Sepatu",
+                price: 225000,
+                image: "WhatsApp Image 2026-11-27 at 19.36.46.jpeg",
+                material: "Breathable Lace Mesh + Glossy Double Strap & Anti-Slip Rubber Sole",
+                sizes: ["36", "37", "38", "39", "40"],
+                care: "Lap lembut dengan kain lembap, simpan di tempat kering.",
+                desc: "Sepatu flat Mary Jane warna putih gading dengan bahan jaring renda bertekstur, tali ganda mengilap, serta sol empuk yang nyaman dipakai seharian."
+            },
+            {
+                id: 6,
+                name: "Chaewon Burgundy Lace Mesh Mary Jane",
+                category: "WOMEN",
+                type: "Sepatu",
+                price: 225000,
+                image: "WhatsApp Image 2026-11-27 at 19.32.20.jpeg",
+                material: "Premium Lace Mesh Burgundy + Anti-Slip Sole & Insole Empuk",
+                sizes: ["36", "37", "38", "39", "40"],
+                care: "Lap lembut dengan kain lembap setelah pemakaian.",
+                desc: "Sepatu flat Mary Jane warna merah maroon anggur dengan material premium lace mesh yang breathable dan sol anti-selip untuk langkah percaya diri."
+            },
+
+            // MEN
+            {
+                id: 7,
+                name: "Minho Noir Korean Smart Suit Set",
+                category: "MEN",
+                type: "Atasan",
+                price: 345000,
+                image: "WhatsApp Image 2026-11-27 at 19.42.55.jpeg",
+                material: "High-Twist Korean Wool Blend (Adem, rapi & berstruktur)",
+                sizes: ["M", "L", "XL"],
+                care: "Dry clean atau cuci lembut, setrika uap agar potongan blazer tetap tegas.",
+                desc: "Setelan blazer dan celana slim-fit warna hitam pekat ala aktor drama Korea. Memberikan kesan dewasa, maskulin, dan rapi untuk acara formal maupun semi-formal."
+            },
+            {
+                id: 8,
+                name: "Taehyung Noir Suede Boat Loafers",
+                category: "MEN",
+                type: "Sepatu",
+                price: 275000,
+                image: "WhatsApp Image 2026-11-27 at 19.51.46.jpeg",
+                material: "Premium Velvet Suede + Thick Ribbed Anti-Slip Rubber Outsole",
+                sizes: ["39", "40", "41", "42", "43"],
+                care: "Gunakan sikat khusus suede kering untuk membersihkan debu.",
+                desc: "Sepatu kasual semi-formal pria model boat loafers berbahan suede hitam elegan dengan sol tebal bergaris yang nyaman dan kokoh."
+            },
+
+            // COUPLE EDITION
+            {
+                id: 9,
+                name: "Seoul Mocha Contrast Collar Couple Jacket",
+                category: "COUPLE EDITION",
+                type: "Couple",
+                price: 335000,
+                image: "WhatsApp Image 2026-11-27 at 20.09.25.jpeg",
+                material: "Cotton Twill Suede Touch + Kerah Kontras Hitam (Sudah dapat 2 Jaket Wanita & Pria)",
+                sizes: ["Set M+L", "Set L+XL", "Custom Chat Admin"],
+                care: "Cuci dengan warna senada, hindari pemutih.",
+                desc: "Koleksi jaket couple bernuansa cokelat mocha hangat dengan kerah hitam kontras bergaya minimalis Seoul. Serasi untuk kencan akhir pekan bersama pasangan."
+            },
+            {
+                id: 10,
+                name: "Namsan Monochrome Ribbon Track Couple Set",
+                category: "COUPLE EDITION",
+                type: "Couple",
+                price: 350000,
+                image: "WhatsApp Image 2026-11-27 at 20.04.09.jpeg",
+                material: "Premium Baby Terry Cotton (Dapat 1 Track Jacket Pria + 1 Ribbon Zip Top Wanita)",
+                sizes: ["Set S+L", "Set M+L", "Set L+XL"],
+                care: "Cuci terbalik dengan air dingin agar detail pita dan garis tetap awet.",
+                desc: "Setelan couple sporty-chic monokrom hitam-putih! Track jacket pria bergaris klasik dipadukan dengan atasan resleting wanita beraksen pita putih yang manis."
+            }
+        ];
+
+        // State Aplikasi
+        let currentCategory = 'ALL';
+        let cart = JSON.parse(localStorage.getItem('areum_cart')) || [];
+        let activeVoucher = null;
+        let selectedModalSize = '';
+
+        // Format Rupiah
+        function formatRupiah(num) {
+            return 'Rp ' + num.toLocaleString('id-ID');
+        }
+
+        // Tampilkan Notifikasi Toast
+        function showToast(msg) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = msg;
+            toast.classList.remove('hidden');
+            toast.classList.add('flex');
+            setTimeout(() => {
+                toast.classList.add('hidden');
+                toast.classList.remove('flex');
+            }, 2800);
+        }
+
+        // Salin Kode / Teks
+        function copyVoucher(code) {
+            copyText(code, 'Kode voucher ' + code);
+            document.getElementById('voucher-input').value = code;
+        }
+
+        function copyText(text, label) {
+            const tempInput = document.createElement('input');
+            tempInput.value = text;
+            document.body.appendChild(tempInput);
+            tempInput.select();
+            document.execCommand('copy');
+            document.body.removeChild(tempInput);
+            showToast(label + ' berhasil disalin!');
+        }
+
+        // Toggle Mobile Menu
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu.classList.toggle('hidden');
+        }
+
+        // 2. RENDER PRODUK & FILTERING
+        function filterProducts(category) {
+            currentCategory = category;
+            
+            // Update styling tombol kategori
+            document.querySelectorAll('.cat-btn').forEach(btn => {
+                if (btn.dataset.cat === category) {
+                    btn.classList.add('bg-areum-500', 'text-white', 'shadow-sm');
+                    btn.classList.remove('text-slate-600', 'hover:bg-areum-50');
+                } else {
+                    btn.classList.remove('bg-areum-500', 'text-white', 'shadow-sm');
+                    btn.classList.add('text-slate-600', 'hover:bg-areum-50');
+                }
+            });
+
+            applyFilters();
+        }
+
+        function applyFilters() {
+            const typeFilter = document.getElementById('type-filter').value;
+            const grid = document.getElementById('product-grid');
+
+            const filtered = products.filter(p => {
+                const matchCat = currentCategory === 'ALL' || p.category === currentCategory;
+                const matchType = typeFilter === 'ALL' || p.type === typeFilter;
+                return matchCat && matchType;
+            });
+
+            if (filtered.length === 0) {
+                grid.innerHTML = `
+                    <div class="col-span-full text-center py-12 bg-white rounded-3xl border border-areum-100">
+                        <p class="text-slate-500 text-sm">Tidak ada produk yang cocok dengan filter ini.</p>
+                    </div>
+                `;
+                return;
+            }
+
+            grid.innerHTML = filtered.map(product => `
+                <div class="bg-white rounded-3xl border border-areum-100 overflow-hidden shadow-card hover:shadow-soft transition-all duration-300 flex flex-col justify-between group">
+                    <div>
+                        <div class="relative aspect-[4/4] bg-areum-100 overflow-hidden cursor-pointer" onclick="openProductModal(${product.id})">
+                            <img src="${product.image}" 
+                                 onerror="this.src='https://placehold.co/500x500/FFF0F5/D94676?text=${encodeURIComponent(product.name)}'"
+                                 alt="${product.name}" 
+                                 class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+                            <div class="absolute top-3 left-3 flex flex-wrap gap-1.5">
+                                <span class="px-3 py-1 rounded-full bg-white/95 backdrop-blur-xs text-areum-600 text-[10px] font-bold tracking-wider uppercase shadow-xs">
+                                    ${product.category}
+                                </span>
+                                <span class="px-2.5 py-1 rounded-full bg-areum-500/90 text-white text-[10px] font-semibold">
+                                    ${product.type}
+                                </span>
+                            </div>
+                        </div>
+                        <div class="p-5">
+                            <h3 onclick="openProductModal(${product.id})" class="font-bold text-slate-900 text-base mb-1 cursor-pointer hover:text-areum-500 transition-colors line-clamp-1">
+                                ${product.name}
+                            </h3>
+                            <p class="text-xs text-slate-500 line-clamp-2 mb-3 leading-relaxed">
+                                ${product.desc}
+                            </p>
+                            <div class="text-[11px] text-slate-500 bg-areum-50 px-3 py-1.5 rounded-xl border border-areum-100 mb-3 truncate">
+                                <strong class="text-areum-700">Bahan:</strong> ${product.material}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="px-5 pb-5 pt-0 flex items-center justify-between gap-2">
+                        <div>
+                            <span class="text-[10px] text-slate-400 block">Harga</span>
+                            <span class="font-bold text-areum-600 text-base">${formatRupiah(product.price)}</span>
+                        </div>
+                        <div class="flex items-center gap-1.5">
+                            <button onclick="openProductModal(${product.id})" class="p-2.5 rounded-xl bg-areum-50 hover:bg-areum-100 text-areum-600 border border-areum-200 transition-colors" title="Detail Bahan & Ukuran">
+                                <i data-lucide="eye" class="w-4 h-4"></i>
+                            </button>
+                            <button onclick="addToCart(${product.id}, '${product.sizes[0]}')" class="px-3.5 py-2.5 rounded-xl bg-areum-500 hover:bg-areum-600 text-white text-xs font-semibold transition-colors flex items-center gap-1.5 shadow-xs">
+                                <i data-lucide="plus" class="w-3.5 h-3.5"></i>
+                                <span>Keranjang</span>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+
+            lucide.createIcons();
+        }
+
+        // 3. MODAL DETAIL PRODUK
+        function openProductModal(id) {
+            const product = products.find(p => p.id === id);
+            if (!product) return;
+
+            document.getElementById('modal-img').src = product.image;
+            document.getElementById('modal-cat').textContent = `${product.category} • ${product.type}`;
+            document.getElementById('modal-title').textContent = product.name;
+            document.getElementById('modal-price').textContent = formatRupiah(product.price);
+            document.getElementById('modal-desc').textContent = product.desc;
+            document.getElementById('modal-material').textContent = product.material;
+            document.getElementById('modal-sizes').textContent = product.sizes.join(', ');
+            document.getElementById('modal-care').textContent = product.care;
+
+            selectedModalSize = product.sizes[0];
+            const sizeContainer = document.getElementById('modal-size-selector');
+            sizeContainer.innerHTML = product.sizes.map((size, idx) => `
+                <button type="button" onclick="selectModalSize(this, '${size}')" class="size-pill px-3 py-1.5 rounded-xl text-xs font-semibold border transition-all ${idx === 0 ? 'bg-areum-500 text-white border-areum-500' : 'bg-white text-slate-700 border-areum-200 hover:bg-areum-50'}">
+                    ${size}
+                </button>
+            `).join('');
+
+            const addBtn = document.getElementById('modal-add-btn');
+            addBtn.onclick = () => {
+                addToCart(product.id, selectedModalSize);
+                closeProductModal();
+            };
+
+            const modal = document.getElementById('product-modal');
+            modal.classList.remove('hidden');
+            modal.classList.add('flex');
+            lucide.createIcons();
+        }
+
+        function selectModalSize(btn, size) {
+            selectedModalSize = size;
+            document.querySelectorAll('.size-pill').forEach(el => {
+                el.classList.remove('bg-areum-500', 'text-white', 'border-areum-500');
+                el.classList.add('bg-white', 'text-slate-700', 'border-areum-200');
+            });
+            btn.classList.add('bg-areum-500', 'text-white', 'border-areum-500');
+            btn.classList.remove('bg-white', 'text-slate-700', 'border-areum-200');
+        }
+
+        function closeProductModal() {
+            const modal = document.getElementById('product-modal');
+            modal.classList.add('hidden');
+            modal.classList.remove('flex');
+        }
+
+        // 4. KERANJANG BELANJA (+, -, DAN KLIK LANGSUNG QUANTITY)
+        function toggleCart() {
+            const drawer = document.getElementById('cart-drawer');
+            drawer.classList.toggle('hidden');
+            renderCart();
+        }
+
+        function addToCart(productId, size) {
+            const product = products.find(p => p.id === productId);
+            if (!product) return;
+
+            const existingIndex = cart.findIndex(item => item.id === productId && item.size === size);
+            if (existingIndex > -1) {
+                cart[existingIndex].qty += 1;
+            } else {
+                cart.push({
+                    id: product.id,
+                    name: product.name,
+                    price: product.price,
+                    image: product.image,
+                    size: size,
+                    qty: 1
+                });
+            }
+
+            saveCart();
+            updateCartBadge();
+            showToast(`"${product.name}" ditambahkan ke keranjang!`);
+        }
+
+        function updateQty(index, delta) {
+            if (!cart[index]) return;
+            cart[index].qty += delta;
+            if (cart[index].qty <= 0) {
+                cart.splice(index, 1);
+            }
+            saveCart();
+            renderCart();
+        }
+
+        // Fitur mengubah quantity langsung dengan mengklik angka quantitynya
+        function enableDirectQtyEdit(index, spanElement) {
+            const currentQty = cart[index].qty;
+            const input = document.createElement('input');
+            input.type = 'number';
+            input.min = '1';
+            input.max = '99';
+            input.value = currentQty;
+            input.className = 'w-12 text-center text-xs font-bold bg-areum-50 border border-areum-400 rounded-lg py-1 text-areum-900 focus:outline-none';
+
+            const commitChange = () => {
+                let newVal = parseInt(input.value, 10);
+                if (isNaN(newVal) || newVal <= 0) {
+                    cart.splice(index, 1);
+                } else {
+                    cart[index].qty = newVal;
+                }
+                saveCart();
+                renderCart();
+            };
+
+            input.addEventListener('blur', commitChange);
+            input.addEventListener('keydown', (e) => {
+                if (e.key === 'Enter') {
+                    commitChange();
+                }
+            });
+
+            spanElement.replaceWith(input);
+            input.focus();
+            input.select();
+        }
+
+        function removeItem(index) {
+            cart.splice(index, 1);
+            saveCart();
+            renderCart();
+        }
+
+        function saveCart() {
+            localStorage.setItem('areum_cart', JSON.stringify(cart));
+            updateCartBadge();
+        }
+
+        function updateCartBadge() {
+            const totalItems = cart.reduce((sum, item) => sum + item.qty, 0);
+            document.getElementById('cart-badge').textContent = totalItems;
+        }
+
+        function applyVoucher() {
+            const code = document.getElementById('voucher-input').value.trim().toUpperCase();
+            const msgEl = document.getElementById('voucher-msg');
+            msgEl.classList.remove('hidden', 'text-red-500', 'text-areum-600');
+
+            if (code === 'AREUMMEMBER15' || code === 'AREUMKEMBAR' || code === 'BUNDLINGAREUM') {
+                activeVoucher = code;
+                msgEl.textContent = `Voucher ${code} berhasil diterapkan!`;
+                msgEl.classList.add('text-areum-600');
+            } else {
+                activeVoucher = null;
+                msgEl.textContent = 'Kode voucher tidak valid. Coba: AREUMKEMBAR / AREUMMEMBER15 / BUNDLINGAREUM';
+                msgEl.classList.add('text-red-500');
+            }
+            renderCart();
+        }
+
+        function calculateTotals() {
+            const subtotal = cart.reduce((sum, item) => sum + (item.price * item.qty), 0);
+            const totalQty = cart.reduce((sum, item) => sum + item.qty, 0);
+            let discount = 0;
+
+            if (activeVoucher === 'AREUMMEMBER15') {
+                discount = Math.round(subtotal * 0.15);
+            } else if (activeVoucher === 'AREUMKEMBAR' && subtotal >= 250000) {
+                discount = 25000;
+            } else if (activeVoucher === 'BUNDLINGAREUM' && totalQty >= 2) {
+                discount = 30000;
+            }
+
+            return {
+                subtotal,
+                discount,
+                total: Math.max(0, subtotal - discount)
+            };
+        }
+
+        function renderCart() {
+            const container = document.getElementById('cart-items-container');
+            
+            if (cart.length === 0) {
+                container.innerHTML = `
+                    <div class="h-full flex flex-col items-center justify-center text-center py-12 space-y-3">
+                        <div class="w-16 h-16 rounded-full bg-areum-100 text-areum-400 flex items-center justify-center">
+                            <i data-lucide="shopping-bag" class="w-8 h-8"></i>
+                        </div>
+                        <p class="font-semibold text-slate-800">Keranjang Anda masih kosong</p>
+                        <p class="text-xs text-slate-500 max-w-xs">Yuk pilih koleksi baju wanita, pria, couple, atau sepatu favoritmu!</p>
+                        <button onclick="toggleCart()" class="mt-2 px-5 py-2.5 rounded-xl bg-areum-500 text-white text-xs font-semibold">
+                            Lihat Katalog
+                        </button>
+                    </div>
+                `;
+            } else {
+                container.innerHTML = cart.map((item, idx) => `
+                    <div class="flex gap-3.5 p-3.5 rounded-2xl bg-white border border-areum-100 shadow-xs">
+                        <img src="${item.image}" onerror="this.src='https://placehold.co/100x100/FFF0F5/D94676?text=Areum'" alt="${item.name}" class="w-20 h-20 rounded-xl object-cover bg-areum-50 shrink-0">
+                        <div class="flex-1 min-w-0 flex flex-col justify-between">
+                            <div>
+                                <div class="flex items-start justify-between gap-1">
+                                    <h4 class="font-bold text-slate-900 text-xs sm:text-sm truncate">${item.name}</h4>
+                                    <button onclick="removeItem(${idx})" class="text-slate-400 hover:text-red-500 p-0.5" title="Hapus">
+                                        <i data-lucide="trash-2" class="w-3.5 h-3.5"></i>
+                                    </button>
+                                </div>
+                                <span class="text-[11px] text-slate-500 block">Ukuran: ${item.size}</span>
+                            </div>
+
+                            <div class="flex items-center justify-between mt-2">
+                                <span class="font-bold text-areum-600 text-xs sm:text-sm">${formatRupiah(item.price * item.qty)}</span>
+                                
+                                <!-- Kontrol Quantity: Simbol - , Angka Klik-Langsung, Simbol + -->
+                                <div class="flex items-center gap-1.5 bg-areum-50 px-2 py-1 rounded-xl border border-areum-200">
+                                    <button onclick="updateQty(${idx}, -1)" class="w-6 h-6 rounded-lg bg-white text-areum-600 hover:bg-areum-500 hover:text-white font-bold flex items-center justify-center transition-colors shadow-2xs" aria-label="Kurangi jumlah">
+                                        −
+                                    </button>
+                                    <span onclick="enableDirectQtyEdit(${idx}, this)" title="Klik untuk ketik jumlah" class="min-w-[26px] text-center text-xs font-bold text-slate-800 cursor-pointer hover:text-areum-600 hover:underline px-1">
+                                        ${item.qty}
+                                    </span>
+                                    <button onclick="updateQty(${idx}, 1)" class="w-6 h-6 rounded-lg bg-white text-areum-600 hover:bg-areum-500 hover:text-white font-bold flex items-center justify-center transition-colors shadow-2xs" aria-label="Tambah jumlah">
+                                        +
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            const { subtotal, discount, total } = calculateTotals();
+            document.getElementById('cart-subtotal').textContent = formatRupiah(subtotal);
+            document.getElementById('cart-total').textContent = formatRupiah(total);
+
+            const discountRow = document.getElementById('discount-row');
+            if (discount > 0) {
+                discountRow.classList.remove('hidden');
+                discountRow.classList.add('flex');
+                document.getElementById('cart-discount').textContent = `- ${formatRupiah(discount)}`;
+            } else {
+                discountRow.classList.add('hidden');
+                discountRow.classList.remove('flex');
+            }
+
+            lucide.createIcons();
+        }
+
+        // 5. CHECKOUT KE WHATSAPP
+        function checkoutWhatsApp() {
+            if (cart.length === 0) {
+                showToast('Keranjang belanja Anda masih kosong!');
+                return;
+            }
+
+            const payment = document.getElementById('checkout-payment').value;
+            const shipping = document.getElementById('checkout-shipping').value;
+            const { subtotal, discount, total } = calculateTotals();
+
+            let message = `Halo Admin *Areum Fashion* 🌸,%0ASaya ingin memesan produk berikut:%0A%0A`;
+
+            cart.forEach((item, index) => {
+                message += `${index + 1}. *${item.name}*%0A   - Ukuran: ${item.size}%0A   - Jumlah: ${item.qty} pcs x ${formatRupiah(item.price)} = *${formatRupiah(item.price * item.qty)}*%0A`;
+            });
+
+            message += `%0A----------------------------------%0A`;
+            message += `Subtotal: ${formatRupiah(subtotal)}%0A`;
+            if (discount > 0) {
+                message += `Voucher (${activeVoucher}): -${formatRupiah(discount)}%0A`;
+            }
+            message += `*Total Estimasi: ${formatRupiah(total)}*%0A`;
+            message += `----------------------------------%0A`;
+            message += `💳 Metode Pembayaran: *${payment}*%0A`;
+            message += `🚚 Ekspedisi Pengiriman: *${shipping}*%0A%0A`;
+            message += `Mohon info ongkos kirim ke alamat saya ya Kak. Terima kasih! ✨`;
+
+            // Nomor WhatsApp Areum Fashion: 083893034566 -> 6283893034566
+            const waUrl = `https://wa.me/6283893034566?text=${message}`;
+            window.open(waUrl, '_blank');
+        }
+
+        // Inisialisasi saat halaman dimuat
+        window.addEventListener('DOMContentLoaded', () => {
+            applyFilters();
+            updateCartBadge();
+            lucide.createIcons();
+        });
+    </script>
+</body>
+</html>
